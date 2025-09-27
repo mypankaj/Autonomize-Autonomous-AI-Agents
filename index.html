@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autonomous AI Agents - Smart Business Solutions</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <span>AI Agents</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="features.html" class="nav-link">Features</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="team.html" class="nav-link">Team</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="dashboard.html" class="dashboard-btn">Dashboard</a>
+            </nav>
+            <button class="mobile-menu-btn" id="mobile-menu-btn" onclick="toggleMobileMenu(event)">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav" id="mobile-nav">
+        <div class="mobile-nav-header">
+            <div class="mobile-nav-title">Menu</div>
+            <button class="mobile-close-btn" onclick="closeMobileMenu()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-nav-links">
+            <a href="index.html" class="nav-link active" onclick="closeMobileMenu()">Home</a>
+            <a href="features.html" class="nav-link" onclick="closeMobileMenu()">Features</a>
+            <a href="pricing.html" class="nav-link" onclick="closeMobileMenu()">Pricing</a>
+            <a href="team.html" class="nav-link" onclick="closeMobileMenu()">Team</a>
+            <a href="contact.html" class="nav-link" onclick="closeMobileMenu()">Contact</a>
+            <a href="dashboard.html" class="dashboard-btn" onclick="closeMobileMenu()">Dashboard</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Autonomous AI Agents for Smarter Businesses</h1>
+                    <p>Transform your business operations with intelligent AI agents that work 24/7. Reduce costs by up to 60%, increase efficiency by 300%, and make data-driven decisions in real-time.</p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <h3>0</h3>
+                            <p>Businesses Automated</p>
+                        </div>
+                        <div class="stat">
+                            <h3>0</h3>
+                            <p>Cost Reduction</p>
+                        </div>
+                        <div class="stat">
+                            <h3>24/7</h3>
+                            <p>AI Operations</p>
+                        </div>
+                    </div>
+                    <div class="hero-buttons">
+                        <a href="dashboard.html" class="btn btn-primary">Get Started Free</a>
+                        <a href="contact.html" class="btn btn-secondary">Book Demo</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="ai-animation">
+                        <i class="fas fa-robot"></i>
+                        <div class="pulse"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Agent Features Section -->
+        <section class="section">
+            <div class="container">
+                <h2>How Our AI Agents Work</h2>
+                <div class="agent-features">
+                    <div class="agent-feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Intelligent Learning</h3>
+                        <p>Our AI agents continuously learn from your business data, adapting to patterns and improving decision-making over time.</p>
+                        <ul>
+                            <li>Machine Learning Algorithms</li>
+                            <li>Pattern Recognition</li>
+                            <li>Predictive Analytics</li>
+                        </ul>
+                    </div>
+                    <div class="agent-feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h3>Real-time Automation</h3>
+                        <p>Execute complex workflows automatically, from simple tasks to multi-step business processes without human intervention.</p>
+                        <ul>
+                            <li>Workflow Automation</li>
+                            <li>Task Scheduling</li>
+                            <li>Process Optimization</li>
+                        </ul>
+                    </div>
+                    <div class="agent-feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Secure & Reliable</h3>
+                        <p>Enterprise-grade security with 99.9% uptime guarantee. Your data is encrypted and protected with advanced security protocols.</p>
+                        <ul>
+                            <li>End-to-end Encryption</li>
+                            <li>99.9% Uptime SLA</li>
+                            <li>Compliance Ready</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Use Cases Section -->
+        <section class="section bg-light">
+            <div class="container">
+                <h2>AI Agent Use Cases</h2>
+                <div class="use-cases">
+                    <div class="use-case">
+                        <div class="use-case-header">
+                            <i class="fas fa-store"></i>
+                            <h3>E-commerce Automation</h3>
+                        </div>
+                        <div class="use-case-content">
+                            <h4>What it does:</h4>
+                            <p>Handles customer inquiries, processes orders, manages inventory, and provides personalized product recommendations.</p>
+                            <h4>How to use:</h4>
+                            <ol>
+                                <li>Connect your e-commerce platform</li>
+                                <li>Configure product catalog and rules</li>
+                                <li>Deploy AI agent for customer support</li>
+                                <li>Monitor performance and optimize</li>
+                            </ol>
+                            <div class="benefits">
+                                <span class="benefit">24/7 Support</span>
+                                <span class="benefit">40% Faster Response</span>
+                                <span class="benefit">85% Query Resolution</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-header">
+                            <i class="fas fa-truck-moving"></i>
+                            <h3>Supply Chain Optimization</h3>
+                        </div>
+                        <div class="use-case-content">
+                            <h4>What it does:</h4>
+                            <p>Optimizes delivery routes, predicts demand, manages warehouse operations, and coordinates with suppliers.</p>
+                            <h4>How to use:</h4>
+                            <ol>
+                                <li>Integrate with your logistics systems</li>
+                                <li>Upload historical data and constraints</li>
+                                <li>Set optimization parameters</li>
+                                <li>Let AI optimize routes and inventory</li>
+                            </ol>
+                            <div class="benefits">
+                                <span class="benefit">30% Cost Savings</span>
+                                <span class="benefit">50% Faster Delivery</span>
+                                <span class="benefit">95% Accuracy</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-header">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Financial Analysis</h3>
+                        </div>
+                        <div class="use-case-content">
+                            <h4>What it does:</h4>
+                            <p>Analyzes financial data, detects fraud, generates reports, and provides investment recommendations.</p>
+                            <h4>How to use:</h4>
+                            <ol>
+                                <li>Connect financial data sources</li>
+                                <li>Define analysis parameters</li>
+                                <li>Set up automated reporting</li>
+                                <li>Review insights and recommendations</li>
+                            </ol>
+                            <div class="benefits">
+                                <span class="benefit">99% Fraud Detection</span>
+                                <span class="benefit">Real-time Analysis</span>
+                                <span class="benefit">Automated Reports</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Getting Started Section -->
+        <section class="section">
+            <div class="container">
+                <h2>Get Started in 3 Simple Steps</h2>
+                <div class="getting-started">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Choose Your Agent</h3>
+                        <p>Select from our pre-built AI agents or customize one for your specific business needs.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Connect Your Data</h3>
+                        <p>Integrate with your existing systems and upload your business data securely.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Deploy & Monitor</h3>
+                        <p>Launch your AI agent and monitor its performance through our intuitive dashboard.</p>
+                    </div>
+                </div>
+                <div class="cta-section">
+                    <h3>Ready to Transform Your Business?</h3>
+                    <p>Join 500+ companies already using our AI agents to automate their operations.</p>
+                    <button class="btn btn-primary" onclick="showDashboard()">Start Free Trial</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem & Solution Section -->
+        <section id="problem-solution" class="section">
+            <div class="container">
+                <h2>Solving India's Business Challenges</h2>
+                <div class="problem-solution-grid">
+                    <div class="problems">
+                        <h3>Current Problems</h3>
+                        <div class="problem-cards">
+                            <div class="card">
+                                <i class="fas fa-rupee-sign"></i>
+                                <h4>High Operational Costs</h4>
+                                <p>Manual processes drain resources</p>
+                            </div>
+                            <div class="card">
+                                <i class="fas fa-clock"></i>
+                                <h4>Time-Consuming Tasks</h4>
+                                <p>Repetitive work reduces productivity</p>
+                            </div>
+                            <div class="card">
+                                <i class="fas fa-traffic-light"></i>
+                                <h4>Infrastructure Issues</h4>
+                                <p>Traffic and energy inefficiencies</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="solution">
+                        <h3>Our Solution</h3>
+                        <div class="solution-flow">
+                            <div class="flow-step">
+                                <i class="fas fa-building"></i>
+                                <span>Business</span>
+                            </div>
+                            <i class="fas fa-arrow-right"></i>
+                            <div class="flow-step">
+                                <i class="fas fa-robot"></i>
+                                <span>AI Agent</span>
+                            </div>
+                            <i class="fas fa-arrow-right"></i>
+                            <div class="flow-step">
+                                <i class="fas fa-cogs"></i>
+                                <span>Automation</span>
+                            </div>
+                            <i class="fas fa-arrow-right"></i>
+                            <div class="flow-step">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Results</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="section bg-light">
+            <div class="container">
+                <h2>Our AI Agent Solutions</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-truck"></i>
+                        <h3>Logistics Optimization</h3>
+                        <p>Smart route planning, inventory management, and supply chain automation</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>E-commerce Support</h3>
+                        <p>24/7 customer service, order processing, and personalized recommendations</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-chart-pie"></i>
+                        <h3>Finance Automation</h3>
+                        <p>Risk assessment, fraud detection, and automated financial reporting</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="section">
+            <div class="container">
+                <h2>Choose Your Plan</h2>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Freemium</h3>
+                        <div class="price">₹0<span>/month</span></div>
+                        <ul>
+                            <li>1 AI Agent</li>
+                            <li>Basic Analytics</li>
+                            <li>Email Support</li>
+                            <li>Limited Tasks</li>
+                        </ul>
+                        <button class="btn btn-outline">Get Started</button>
+                    </div>
+                    <div class="pricing-card featured">
+                        <h3>Small Business</h3>
+                        <div class="price">₹25,000<span>/month</span></div>
+                        <ul>
+                            <li>5 AI Agents</li>
+                            <li>Advanced Analytics</li>
+                            <li>Priority Support</li>
+                            <li>Unlimited Tasks</li>
+                        </ul>
+                        <button class="btn btn-primary">Select Plan</button>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Enterprise</h3>
+                        <div class="price">₹2-10L<span>/month</span></div>
+                        <ul>
+                            <li>Unlimited Agents</li>
+                            <li>Custom Solutions</li>
+                            <li>24/7 Support</li>
+                            <li>White-label Option</li>
+                        </ul>
+                        <button class="btn btn-outline">Contact Sales</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section id="team" class="section bg-light">
+            <div class="container">
+                <h2>Our Team</h2>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-photo">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Pankaj Maurya</h3>
+                        <p>CEO & Co-founder</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-photo">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Bipin Maurya</h3>
+                        <p>CTO & Co-founder</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-photo">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Sahil Gupta</h3>
+                        <p>Head of AI</p>
+                    </div>
+                   
+                </div>
+            </div>
+        </section>
+
+        <!-- Future Vision Section -->
+        <section id="vision" class="section">
+            <div class="container">
+                <h2>Our Roadmap</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h3>Year 1: MVP Launch</h3>
+                            <p>Launch core AI agents for logistics and e-commerce sectors</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h3>Year 2: Commercial Scale</h3>
+                            <p>Expand to 100+ enterprise clients across India</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h3>Year 3: Global Expansion</h3>
+                            <p>International markets and advanced AI capabilities</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section bg-light">
+            <div class="container">
+                <h2>Get In Touch</h2>
+                <div class="contact-content">
+                    <form class="contact-form" onsubmit="handleFormSubmit(event)">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <input type="text" placeholder="Company Name">
+                        <textarea placeholder="Your Message" rows="5" required></textarea>
+                        <button type="submit" class="btn btn-primary">Book a Demo</button>
+                    </form>
+                    <div class="contact-info">
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+  
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-robot"></i>
+                        <span>AI Agents</span>
+                    </div>
+                    <p>Autonomous AI solutions for smarter businesses</p>
+                </div>
+                <div class="footer-section">
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Agents. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

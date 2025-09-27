@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Dashboard - Autonomous AI Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-body">
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="dashboard-header-content">
+            <div class="header-left">
+                <button class="sidebar-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Agents</span>
+                </div>
+            </div>
+            <nav class="header-nav">
+                <a href="javascript:void(0)" class="nav-item active" data-section="dashboard">Dashboard</a>
+                <a href="javascript:void(0)" class="nav-item" data-section="agents">Agents</a>
+                <a href="javascript:void(0)" class="nav-item" data-section="tasks">Tasks</a>
+                <a href="javascript:void(0)" class="nav-item" data-section="analytics">Analytics</a>
+                <a href="javascript:void(0)" class="nav-item" data-section="settings">Settings</a>
+            </nav>
+            <button class="mobile-menu-btn" id="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="header-actions">
+                <div class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="notifications" onclick="toggleNotifications()">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="notificationCount">5</span>
+                </div>
+                <div class="profile-dropdown">
+                    <div class="profile-info">
+                        <span class="profile-name">John Doe</span>
+                        <img src="https://via.placeholder.com/32" alt="Profile" class="profile-img">
+                    </div>
+                    <div class="dropdown-content">
+                        <a href="#"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="index.html"><i class="fas fa-sign-out-alt"></i> Back to Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay" onclick="closeMobileMenu()"></div>
+    
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav" id="mobile-nav">
+        <div class="mobile-nav-header">
+            <div class="mobile-nav-title">Dashboard Menu</div>
+            <button class="mobile-close-btn" onclick="closeMobileMenu()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-nav-links">
+            <a href="javascript:void(0)" class="nav-item active" data-section="dashboard" onclick="closeMobileMenu()">Dashboard</a>
+            <a href="javascript:void(0)" class="nav-item" data-section="agents" onclick="closeMobileMenu()">Agents</a>
+            <a href="javascript:void(0)" class="nav-item" data-section="tasks" onclick="closeMobileMenu()">Tasks</a>
+            <a href="javascript:void(0)" class="nav-item" data-section="analytics" onclick="closeMobileMenu()">Analytics</a>
+            <a href="javascript:void(0)" class="nav-item" data-section="notifications" onclick="closeMobileMenu()">Notifications</a>
+            <a href="javascript:void(0)" class="nav-item" data-section="settings" onclick="closeMobileMenu()">Settings</a>
+            <a href="index.html" class="nav-item" onclick="closeMobileMenu()">Back to Home</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <nav class="sidebar-nav">
+                <a href="javascript:void(0)" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-item" data-section="agents">
+                    <i class="fas fa-robot"></i>
+                    <span>Agents</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-item" data-section="tasks">
+                    <i class="fas fa-tasks"></i>
+                    <span>Tasks</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-item" data-section="analytics">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-item" data-section="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span>Notifications</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-item" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Dashboard Overview Section -->
+            <section id="dashboard" class="dashboard-section active">
+                <div class="section-header">
+                    <div class="welcome-message">
+                        <h1>Hello John, your AI Agents are active.</h1>
+                        <p>Monitor and manage your autonomous AI agents from this central dashboard</p>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="btn btn-primary" onclick="createNewAgent()">
+                            <i class="fas fa-plus"></i> New Agent
+                        </button>
+                        <button class="btn btn-secondary" onclick="startNewTask()">
+                            <i class="fas fa-play"></i> Start Task
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Key Metrics Cards -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon active">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3 id="activeAgents">8</h3>
+                            <p>Active Agents</p>
+                            <div class="metric-status online">All systems operational</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon completed">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3 id="tasksToday">247</h3>
+                            <p>Tasks Completed Today</p>
+                            <div class="metric-status positive">+23% from yesterday</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon pending">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3 id="pendingTasks">12</h3>
+                            <p>Pending Tasks</p>
+                            <div class="metric-status warning">3 high priority</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon efficiency">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3 id="efficiency">94.2%</h3>
+                            <p>Efficiency Score</p>
+                            <div class="metric-status positive">+2.1% this week</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon revenue">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3 id="revenue">₹45,230</h3>
+                            <p>Revenue Generated</p>
+                            <div class="metric-status positive">+18% this month</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon uptime">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3 id="uptime">99.9%</h3>
+                            <p>System Uptime</p>
+                            <div class="metric-status online">Last 30 days</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Charts -->
+                <div class="dashboard-charts">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Tasks Completed (Last 7 Days)</h3>
+                            <div class="chart-controls">
+                                <select id="chartPeriod" onchange="updateChartPeriod()">
+                                    <option value="7">Last 7 days</option>
+                                    <option value="30">Last 30 days</option>
+                                    <option value="90">Last 90 days</option>
+                                </select>
+                            </div>
+                        </div>
+                        <canvas id="tasksChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Agent Performance</h3>
+                        </div>
+                        <canvas id="agentChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Activity Feed -->
+                <div class="activity-feed">
+                    <div class="feed-header">
+                        <h3>Live Activity Feed</h3>
+                        <div class="feed-controls">
+                            <button class="btn btn-sm" onclick="pauseActivityFeed()" id="pauseBtn">
+                                <i class="fas fa-pause"></i> Pause
+                            </button>
+                            <button class="btn btn-sm" onclick="clearActivityFeed()">
+                                <i class="fas fa-trash"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+                    <div class="activity-list" id="activityFeed">
+                        <!-- Activity items will be dynamically added here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Agents Management Section -->
+            <section id="agents" class="dashboard-section">
+                <div class="section-header">
+                    <h1>Agent Management</h1>
+                    <div class="section-controls">
+                        <div class="search-filter">
+                            <input type="text" placeholder="Search agents..." id="agentSearch" onkeyup="filterAgents()">
+                            <select id="agentStatusFilter" onchange="filterAgents()">
+                                <option value="all">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="idle">Idle</option>
+                                <option value="offline">Offline</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" onclick="createNewAgent()">
+                            <i class="fas fa-plus"></i> New Agent
+                        </button>
+                    </div>
+                </div>
+
+                <div class="agents-table-container">
+                    <table class="agents-table">
+                        <thead>
+                            <tr>
+                                <th>Agent Name</th>
+                                <th>Status</th>
+                                <th>Tasks Assigned</th>
+                                <th>Performance</th>
+                                <th>Last Activity</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="agentsTableBody">
+                            <!-- Agent rows will be dynamically populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Tasks Panel -->
+            <section id="tasks" class="dashboard-section">
+                <div class="section-header">
+                    <h1>Task Management</h1>
+                    <div class="section-controls">
+                        <div class="task-filters">
+                            <select id="taskStatusFilter" onchange="filterTasks()">
+                                <option value="all">All Tasks</option>
+                                <option value="pending">Pending</option>
+                                <option value="in-progress">In Progress</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                            <select id="taskPriorityFilter" onchange="filterTasks()">
+                                <option value="all">All Priority</option>
+                                <option value="high">High</option>
+                                <option value="medium">Medium</option>
+                                <option value="low">Low</option>
+                            </select>
+                            <input type="text" placeholder="Search tasks..." id="taskSearch" onkeyup="filterTasks()">
+                        </div>
+                        <button class="btn btn-primary" onclick="createNewTask()">
+                            <i class="fas fa-plus"></i> New Task
+                        </button>
+                    </div>
+                </div>
+
+                <div class="task-queue">
+                    <div class="task-columns">
+                        <div class="task-column" data-status="pending">
+                            <div class="column-header">
+                                <h3>Pending <span class="task-count" id="pendingCount">0</span></h3>
+                            </div>
+                            <div class="task-list" id="pendingTasks" ondrop="drop(event)" ondragover="allowDrop(event)">
+                                <!-- Pending tasks will be added here -->
+                            </div>
+                        </div>
+                        <div class="task-column" data-status="in-progress">
+                            <div class="column-header">
+                                <h3>In Progress <span class="task-count" id="progressCount">0</span></h3>
+                            </div>
+                            <div class="task-list" id="inProgressTasks" ondrop="drop(event)" ondragover="allowDrop(event)">
+                                <!-- In progress tasks will be added here -->
+                            </div>
+                        </div>
+                        <div class="task-column" data-status="completed">
+                            <div class="column-header">
+                                <h3>Completed <span class="task-count" id="completedCount">0</span></h3>
+                            </div>
+                            <div class="task-list" id="completedTasks" ondrop="drop(event)" ondragover="allowDrop(event)">
+                                <!-- Completed tasks will be added here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+
+            <!-- Analytics Section -->
+            <section id="analytics" class="dashboard-section">
+                <div class="section-header">
+                    <h1>Analytics & Insights</h1>
+                    <div class="analytics-controls">
+                        <div class="time-range">
+                            <button class="btn btn-sm active" onclick="setAnalyticsPeriod('7d')">7D</button>
+                            <button class="btn btn-sm" onclick="setAnalyticsPeriod('30d')">30D</button>
+                            <button class="btn btn-sm" onclick="setAnalyticsPeriod('90d')">90D</button>
+                        </div>
+                        <div class="analytics-filters">
+                            <select id="analyticsAgent" onchange="updateAnalytics()">
+                                <option value="all">All Agents</option>
+                                <option value="ecommerce">E-commerce</option>
+                                <option value="logistics">Logistics</option>
+                                <option value="finance">Finance</option>
+                            </select>
+                            <select id="analyticsType" onchange="updateAnalytics()">
+                                <option value="all">All Tasks</option>
+                                <option value="customer-support">Customer Support</option>
+                                <option value="logistics">Logistics</option>
+                                <option value="finance">Finance</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analytics-dashboard">
+                    <div class="analytics-row">
+                        <div class="chart-container large">
+                            <div class="chart-header">
+                                <h3>Tasks Completed Over Time</h3>
+                                <div class="chart-legend">
+                                    <span class="legend-item"><span class="legend-color" style="background: #3b82f6;"></span> Completed</span>
+                                    <span class="legend-item"><span class="legend-color" style="background: #10b981;"></span> Success Rate</span>
+                                </div>
+                            </div>
+                            <canvas id="analyticsLineChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3>Agent Status Distribution</h3>
+                            </div>
+                            <canvas id="analyticsBarChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="analytics-row">
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3>Task Type Distribution</h3>
+                            </div>
+                            <canvas id="analyticsPieChart"></canvas>
+                        </div>
+                                <div class="chart-container">
+                            <div class="chart-header">
+                                <h3>Performance Summary</h3>
+                            </div>
+                            <div class="summary-stats">
+                                <div class="summary-item">
+                                    <div class="summary-value" id="totalTasksAnalytics">1,247</div>
+                                    <div class="summary-label">Total Tasks</div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="summary-value" id="avgResponseTime">2.3s</div>
+                                    <div class="summary-label">Avg Response Time</div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="summary-value" id="successRate">96.8%</div>
+                                    <div class="summary-label">Success Rate</div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="summary-value" id="costSavings">₹2.4L</div>
+                                    <div class="summary-label">Cost Savings</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notifications Section -->
+            <section id="notifications" class="dashboard-section">
+                <div class="section-header">
+                    <h1>Notifications & Alerts</h1>
+                    <div class="notification-controls">
+                        <button class="btn btn-sm" onclick="markAllAsRead()">
+                            <i class="fas fa-check-double"></i> Mark All Read
+                        </button>
+                        <button class="btn btn-sm" onclick="clearAllNotifications()">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                    </div>
+                </div>
+
+                <div class="notifications-container">
+                    <div class="notification-filters">
+                        <button class="filter-btn active" onclick="filterNotifications('all')">All</button>
+                        <button class="filter-btn" onclick="filterNotifications('alerts')">Alerts</button>
+                        <button class="filter-btn" onclick="filterNotifications('completed')">Completed</button>
+                        <button class="filter-btn" onclick="filterNotifications('warnings')">Warnings</button>
+                    </div>
+                    <div class="notifications-list" id="notificationsList">
+                        <!-- Notifications will be dynamically added here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="dashboard-section">
+                <div class="section-header">
+                    <h1>Settings & Configuration</h1>
+                </div>
+
+                <div class="settings-container">
+                    <div class="settings-sidebar">
+                        <div class="settings-nav">
+                            <a href="#" class="settings-nav-item active" onclick="showSettingsTab('profile')">Profile</a>
+                            <a href="#" class="settings-nav-item" onclick="showSettingsTab('system')">System</a>
+                            <a href="#" class="settings-nav-item" onclick="showSettingsTab('notifications')">Notifications</a>
+                            <a href="#" class="settings-nav-item" onclick="showSettingsTab('agents')">Agent Behavior</a>
+                        </div>
+                    </div>
+                    <div class="settings-content">
+                        <!-- Profile Settings -->
+                        <div id="profileSettings" class="settings-tab active">
+                            <h3>User Profile</h3>
+                            <div class="profile-section">
+                                <div class="profile-avatar">
+                                    <img src="https://via.placeholder.com/80" alt="Profile">
+                                    <button class="btn btn-sm">Change Photo</button>
+                                </div>
+                                <div class="profile-form">
+                                    <div class="form-group">
+                                        <label>Full Name</label>
+                                        <input type="text" value="John Doe" id="userName">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email</label>
+                                        <input type="email" value="john.doe@company.com" id="userEmail">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Role</label>
+                                        <select id="userRole">
+                                            <option>Administrator</option>
+                                            <option>Manager</option>
+                                            <option>Operator</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- System Settings -->
+                        <div id="systemSettings" class="settings-tab">
+                            <h3>System Configuration</h3>
+                            <div class="settings-group">
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h4>Dark Mode</h4>
+                                        <p>Switch between light and dark themes</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="switch">
+                                            <input type="checkbox" id="darkModeToggle" onchange="toggleTheme()">
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h4>Auto-refresh Dashboard</h4>
+                                        <p>Automatically refresh data every 30 seconds</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="switch">
+                                            <input type="checkbox" id="autoRefresh" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notification Settings -->
+                        <div id="notificationSettings" class="settings-tab">
+                            <h3>Notification Preferences</h3>
+                            <div class="settings-group">
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h4>Task Completion Alerts</h4>
+                                        <p>Get notified when tasks are completed</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="switch">
+                                            <input type="checkbox" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h4>Agent Status Changes</h4>
+                                        <p>Get notified when agents go online/offline</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="switch">
+                                            <input type="checkbox" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h4>System Warnings</h4>
+                                        <p>Get notified about system issues and warnings</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="switch">
+                                            <input type="checkbox" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Agent Behavior Settings -->
+                        <div id="agentSettings" class="settings-tab">
+                            <h3>Agent Behavior Configuration</h3>
+                            <div class="settings-group">
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h4>Auto-assign Tasks</h4>
+                                        <p>Automatically assign new tasks to available agents</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="switch">
+                                            <input type="checkbox" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h4>Simulation Speed</h4>
+                                        <p>Control how fast the demo simulation runs</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <select id="simulationSpeed">
+                                            <option value="slow">Slow</option>
+                                            <option value="normal" selected>Normal</option>
+                                            <option value="fast">Fast</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notificationPanel">
+        <div class="panel-header">
+            <h3>Notifications</h3>
+            <button class="close-panel" onclick="toggleNotifications()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="panel-content" id="notificationPanelContent">
+            <!-- Notifications will be populated here -->
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer">
+        <!-- Toast notifications will appear here -->
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

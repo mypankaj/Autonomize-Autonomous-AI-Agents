@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - AI Agents</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <span>AI Agents</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="features.html" class="nav-link active">Features</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="team.html" class="nav-link">Team</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="dashboard.html" class="dashboard-btn">Dashboard</a>
+            </nav>
+            <button class="mobile-menu-btn" id="mobile-menu-btn" onclick="toggleMobileMenu(event)">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <nav class="mobile-nav" id="mobile-nav">
+        <div class="mobile-nav-links">
+            <a href="index.html" class="nav-link" onclick="closeMobileMenu()">Home</a>
+            <a href="features.html" class="nav-link active" onclick="closeMobileMenu()">Features</a>
+            <a href="pricing.html" class="nav-link" onclick="closeMobileMenu()">Pricing</a>
+            <a href="team.html" class="nav-link" onclick="closeMobileMenu()">Team</a>
+            <a href="contact.html" class="nav-link" onclick="closeMobileMenu()">Contact</a>
+            <a href="dashboard.html" class="dashboard-btn" onclick="closeMobileMenu()">Dashboard</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Powerful AI Agent Features</h1>
+                    <p>Discover the advanced capabilities that make our AI agents the perfect solution for your business automation needs.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Core Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-brain"></i>
+                        <h3>Advanced Machine Learning</h3>
+                        <p>Neural networks that adapt and learn from your business patterns, improving performance over time.</p>
+                        <ul>
+                            <li>Deep Learning Models</li>
+                            <li>Natural Language Processing</li>
+                            <li>Computer Vision</li>
+                            <li>Predictive Analytics</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-cogs"></i>
+                        <h3>Workflow Automation</h3>
+                        <p>Streamline complex business processes with intelligent automation that handles multi-step workflows.</p>
+                        <ul>
+                            <li>Process Mining</li>
+                            <li>Task Orchestration</li>
+                            <li>Exception Handling</li>
+                            <li>Performance Monitoring</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-chart-analytics"></i>
+                        <h3>Real-time Analytics</h3>
+                        <p>Get instant insights with comprehensive analytics and reporting capabilities.</p>
+                        <ul>
+                            <li>Live Dashboards</li>
+                            <li>Custom Reports</li>
+                            <li>Data Visualization</li>
+                            <li>Performance Metrics</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Enterprise Security</h3>
+                        <p>Bank-level security with encryption, compliance, and audit trails for complete data protection.</p>
+                        <ul>
+                            <li>256-bit Encryption</li>
+                            <li>GDPR Compliance</li>
+                            <li>Audit Logs</li>
+                            <li>Access Controls</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-plug"></i>
+                        <h3>Easy Integration</h3>
+                        <p>Connect with 500+ popular business tools and platforms through our robust API ecosystem.</p>
+                        <ul>
+                            <li>REST APIs</li>
+                            <li>Webhooks</li>
+                            <li>Pre-built Connectors</li>
+                            <li>Custom Integrations</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Multi-platform Support</h3>
+                        <p>Access your AI agents from anywhere with native apps and responsive web interface.</p>
+                        <ul>
+                            <li>Web Dashboard</li>
+                            <li>Mobile Apps</li>
+                            <li>Desktop Client</li>
+                            <li>API Access</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Industry-Specific Solutions</h2>
+                <div class="use-cases">
+                    <div class="use-case">
+                        <div class="use-case-header">
+                            <i class="fas fa-shopping-cart"></i>
+                            <h3>E-commerce & Retail</h3>
+                        </div>
+                        <div class="use-case-content">
+                            <p>Optimize inventory, personalize customer experiences, and automate order processing.</p>
+                            <div class="benefits">
+                                <span class="benefit">Inventory Management</span>
+                                <span class="benefit">Price Optimization</span>
+                                <span class="benefit">Customer Support</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-header">
+                            <i class="fas fa-truck"></i>
+                            <h3>Logistics & Supply Chain</h3>
+                        </div>
+                        <div class="use-case-content">
+                            <p>Route optimization, demand forecasting, and warehouse automation for efficient operations.</p>
+                            <div class="benefits">
+                                <span class="benefit">Route Planning</span>
+                                <span class="benefit">Demand Forecasting</span>
+                                <span class="benefit">Warehouse Automation</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-header">
+                            <i class="fas fa-chart-pie"></i>
+                            <h3>Finance & Banking</h3>
+                        </div>
+                        <div class="use-case-content">
+                            <p>Fraud detection, risk assessment, and automated compliance reporting.</p>
+                            <div class="benefits">
+                                <span class="benefit">Fraud Detection</span>
+                                <span class="benefit">Risk Analysis</span>
+                                <span class="benefit">Compliance</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-robot"></i>
+                        <span>AI Agents</span>
+                    </div>
+                    <p>Autonomous AI solutions for smarter businesses</p>
+                </div>
+                <div class="footer-section">
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Agents. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

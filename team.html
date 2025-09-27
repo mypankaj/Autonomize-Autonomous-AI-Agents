@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team - AI Agents</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <span>AI Agents</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="features.html" class="nav-link">Features</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="team.html" class="nav-link active">Team</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="dashboard.html" class="dashboard-btn">Dashboard</a>
+            </nav>
+            <button class="mobile-menu-btn" id="mobile-menu-btn" onclick="toggleMobileMenu(event)">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <nav class="mobile-nav" id="mobile-nav">
+        <div class="mobile-nav-links">
+            <a href="index.html" class="nav-link" onclick="closeMobileMenu()">Home</a>
+            <a href="features.html" class="nav-link" onclick="closeMobileMenu()">Features</a>
+            <a href="pricing.html" class="nav-link" onclick="closeMobileMenu()">Pricing</a>
+            <a href="team.html" class="nav-link active" onclick="closeMobileMenu()">Team</a>
+            <a href="contact.html" class="nav-link" onclick="closeMobileMenu()">Contact</a>
+            <a href="dashboard.html" class="dashboard-btn" onclick="closeMobileMenu()">Dashboard</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Meet Our Team</h1>
+                    <p>Passionate experts dedicated to revolutionizing business automation with cutting-edge AI technology.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Leadership Team</h2>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-photo">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Pankaj Maurya</h3>
+                        <p class="role">CEO & Co-founder</p>
+                        <p class="bio">College student</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-photo">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Bipin Mourya</h3>
+                        <p class="role">CTO & Co-founder</p>
+                        <p class="bio">College student</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-photo">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3> Sahil Gupta</h3>
+                        <p class="role">Head of AI Research</p>
+                        <p class="bio">College student.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        
+
+        <section class="section">
+           
+        </section>
+
+        <section class="section bg-light">
+            <div class="container">
+                <h2>Join Our Team</h2>
+                <div class="careers-section">
+                    <div class="careers-content">
+                        <h3>We're Hiring!</h3>
+                        <p>Join us in building the future of business automation. We're looking for passionate individuals who want to make a real impact.</p>
+                        <div class="open-positions">
+                            <div class="position">
+                                <h4>Senior AI Engineer</h4>
+                                <p>Full-time • Remote • ₹25-40L</p>
+                            </div>
+                            <div class="position">
+                                <h4>Product Manager</h4>
+                                <p>Full-time • Bangalore • ₹20-35L</p>
+                            </div>
+                            <div class="position">
+                                <h4>DevOps Engineer</h4>
+                                <p>Full-time • Remote • ₹15-25L</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary">View All Positions</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-robot"></i>
+                        <span>AI Agents</span>
+                    </div>
+                    <p>Autonomous AI solutions for smarter businesses</p>
+                </div>
+                <div class="footer-section">
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Agents. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
